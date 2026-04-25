@@ -56,10 +56,14 @@ async function startServer() {
         }))
       });
 
+      if (!response.text) {
+        throw new Error("La API no devolvió contenido útil.");
+      }
+
       res.json({ content: response.text });
     } catch (error) {
       console.error("Chat API error:", error);
-      res.status(500).json({ error: "Interferencias en la red, Súper Ingeniero. ¡Intentémoslo de nuevo! ⚡" });
+      res.status(500).json({ error: "Interferencias en la red (Error interno), Súper Ingeniero. ¡Intentémoslo de nuevo! ⚡" });
     }
   });
 

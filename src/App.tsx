@@ -33,7 +33,13 @@ export default function App() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({messages: [...messages, userMessage]})
       });
-      const data = await response.json();
+      const text = await response.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (err) {
+        throw new Error(`Respuesta no válida: ${text.substring(0, 50)}...`);
+      }
       if (!response.ok) throw new Error(data.error);
       setMessages(prev => [...prev, {role: 'assistant', content: data.content}]);
     } catch (e: any) {
